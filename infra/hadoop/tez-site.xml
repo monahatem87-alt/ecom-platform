@@ -1,0 +1,18 @@
+<configuration>
+    <property>
+        <name>tez.lib.uris</name>
+        <value>hdfs://master:9000/apps/tez.tar.gz</value>
+    </property>
+    <property>
+        <name>tez.lib.uris.classpath</name>
+        <value>./tezlib/*,./tezlib/lib/*</value>
+    </property>
+    <property>
+        <name>tez.use.cluster.hadoop-libs</name>
+        <value>false</value>
+    </property>
+    <property>
+        <name>tez.staging-dir</name>
+        <value>/tmp/tez-staging</value>
+    </property>
+</configuration>
