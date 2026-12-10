@@ -1,0 +1,13 @@
+# data and archives (never committed)
+data/
+*.csv
+*.zip
+*.tar.gz
+# Airflow runtime: database, logs, SSH key
+infra/airflow/airflow-data/
+# Python
+__pycache__/
+*.pyc
+# local files
+*.log
+.producer_state.json

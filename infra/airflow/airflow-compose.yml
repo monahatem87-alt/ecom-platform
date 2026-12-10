@@ -1,0 +1,35 @@
+# Airflow 2.10.5 for the E-Commerce Data Platform
+# Based on the class file, with 3 changes (written in docs/runbook.md):
+#   1. UI on host port 8090 (brief, section 3.1) instead of 8080
+#   2. joins the network the Hadoop cluster really uses
+#   3. the repo folders airflow/dags and hive are mounted into the container
+name: airflow
+
+services:
+  airflow:
+    build: .
+    image: airflow-ecom:2.10.5
+    container_name: airflow
+    command: standalone
+    ports:
+      - "8090:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+    volumes:
+      # Airflow home (airflow.cfg, SQLite db, logs) stays on the laptop
+      - ./airflow-data:/opt/airflow
+      # DAG files come straight from the repo
+      - ../../airflow/dags:/opt/airflow/dags
+      # Hive SQL files (repair + KPIs) read by the DAG tasks
+      - ../../hive:/opt/airflow/hive
+    networks:
+      - hadoop_net
+    restart: unless-stopped
+
+networks:
+  hadoop_net:
+    external: true
+    name: hadoop_cluster1_hadoop_network_2
